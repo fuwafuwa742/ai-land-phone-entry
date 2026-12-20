@@ -1,4 +1,4 @@
-const CACHE = "ai-land-mobile-entry-v1";
+const CACHE = "ai-land-mobile-entry-v2";
 const ASSETS = ["./index.html", "./manifest.webmanifest", "./icon.svg", "./tokens.css"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));

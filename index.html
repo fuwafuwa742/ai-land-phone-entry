@@ -138,9 +138,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 footer{color:var(--ink-soft);font-size:var(--text-note);margin:var(--space-4) 0}
 .clear{margin-top:var(--space-3);background:none;border:none;color:var(--ink-soft);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:var(--tap-min)}
 @media(max-width:360px){.actions,.links{grid-template-columns:1fr}}
+.popup-backdrop{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:var(--screen-pad);background:rgba(20,18,28,.55)}
+.popup-backdrop[hidden]{display:none}
+.popup{width:100%;max-width:420px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:var(--space-6) var(--space-4) var(--space-4);text-align:center}
+.popup h2{margin:0 0 var(--space-3)}
+.popup p{margin:0 0 var(--space-3);text-align:left}
+.popup .popup-close{width:100%;margin-top:var(--space-2)}
 </style>
 </head>
 <body>
+<div class="popup-backdrop" id="owner-popup" role="dialog" aria-modal="true" aria-labelledby="owner-popup-title" aria-describedby="owner-popup-body">
+<div class="popup">
+<h2 id="owner-popup-title">ちょっとお知らせだよ</h2>
+<div id="owner-popup-body">
+<p>このページは作成者専用だよ。作成者しか実行できないから、他の人が見ても何もできないよー。</p>
+<p>入力したりコピーしたりはできても、Discordへ送ったり操作したりする権限はないよ。</p>
+</div>
+<button type="button" class="primary popup-close" id="owner-popup-close">わかった</button>
+</div>
+</div>
 <div class="wrap">
 <header>
 <h1>📱 AIランド スマホ入口</h1>
@@ -321,6 +337,16 @@ if(!navigator.share){
 $("share").disabled=true;
 $("share-note").textContent="このブラウザでは共有シートが使えないみたい。コピーの方を使ってね。";
 }
+function initOwnerPopup(){
+const popup=$("owner-popup"),close=$("owner-popup-close");
+const hide=()=>{popup.hidden=true;document.removeEventListener("keydown",onKey);};
+const onKey=e=>{if(e.key==="Escape")hide();};
+close.addEventListener("click",hide);
+popup.addEventListener("click",e=>{if(e.target===popup)hide();});
+document.addEventListener("keydown",onKey);
+close.focus();
+}
+initOwnerPopup();
 initFromShareOrDraft();
 renderChips();
 initLinks();
