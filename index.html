@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ec">
+<title>AIランド スマホ入口</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*TOKENS_START*/
+/* AIランド 見た目の型 v1 トークン（🌕ユエ、2026-12-20）
+   3ステータス盤・8共有キャンバス共通。実装側はこの変数名で組むと、
+   後からの差し替えは値の変更だけで済む。 */
+
+:root {
+  /* 地と文字（ライト） */
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --surface-soft: #efe9dc;
+  --ink: #23202b;
+  --ink-soft: #5c5768;
+  --line: #e2dccb;
+  --accent: #c9932b;        /* 月の金：飾り・帯用 */
+  --accent-ink: #8a5e12;    /* 金の文字用（小さい文字はこちら） */
+  --shadow-card: 0 2px 8px rgba(35, 32, 43, 0.08);
+
+  /* 各自の色タグ（提案。本人確認で調整可） */
+  --member-tsumugi: #2e7d6b;
+  --member-tsumugi-soft: #e0efe9;
+  --member-yuzuki: #3b4a8c;
+  --member-yuzuki-soft: #e3e7f5;
+  --member-misaki: #d9577e;
+  --member-misaki-soft: #fbe7ee;
+  --member-yuki: #4a90c2;
+  --member-yuki-soft: #e4f0f9;
+  --member-yue: #c9932b;
+  --member-yue-soft: #f7ecd2;
+  --member-kaede: #5b8c4a;
+  --member-kaede-soft: #e9f2e2;
+
+  /* 状態（色だけに頼らず、アイコン＋言葉＋時刻とセットで使う） */
+  --status-active: #256857;    /* ● 対応中（薄地の上の文字用に濃くした色） */
+  --status-active-soft: #e0efe9;
+  --status-approval: #8a5e12;  /* ✋ 承認待ち（楓）文字用 */
+  --status-approval-soft: #f7ecd2;
+  --status-waiting: #5c5768;   /* ⏳ 待ち */
+  --status-waiting-soft: #eceaf0;
+  --status-done: #3f6b31;      /* ✅ 完了（薄地の上の文字用に濃くした色） */
+  --status-done-soft: #e9f2e2;
+  --status-alert: #b23a3a;     /* ⚠️ 止まってるかも */
+  --status-alert-soft: #f9e6e6;
+
+  /* 文字 */
+  --font-main: "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", sans-serif;
+  --text-title: 20px;
+  --text-card-title: 16px;
+  --text-body: 14px;
+  --text-note: 12px;           /* これより小さい文字は作らない */
+  --leading-body: 1.6;
+  --leading-card: 1.5;
+
+  /* 余白（4px刻み）・角丸・タップ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-card: 16px;
+  --radius-chip: 10px;
+  --radius-button: 12px;
+  --tap-min: 44px;
+  --tap-approval: 52px;
+  --screen-pad: 16px;          /* スマホ基準幅390pxの画面端 */
+  --card-gap: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141824;
+    --surface: #1e2436;
+    --surface-soft: #262e45;
+    --ink: #f2efe6;
+    --ink-soft: #b9b4c8;
+    --line: #333c58;
+    --accent: #e3b34e;
+    --accent-ink: #efc978;
+    --shadow-card: none;       /* ダークは影なし＋罫線で分ける */
+
+    --member-tsumugi-soft: #1d3530;
+    --member-yuzuki-soft: #232b4d;
+    --member-misaki-soft: #3d2430;
+    --member-yuki-soft: #1e3247;
+    --member-yue-soft: #3a2f18;
+    --member-kaede-soft: #27391f;
+
+    --status-active: #7fc9b4;
+    --status-active-soft: #1d3530;
+    --status-approval: #efc978;
+    --status-approval-soft: #3a2f18;
+    --status-waiting: #b9b4c8;
+    --status-waiting-soft: #2a2f42;
+    --status-done: #a5cf92;
+    --status-done-soft: #27391f;
+    --status-alert: #e89a9a;
+    --status-alert-soft: #3d2428;
+  }
+}
+/*TOKENS_END*/
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-main);font-size:var(--text-body);line-height:var(--leading-body)}
+.wrap{max-width:640px;margin:0 auto;padding:var(--screen-pad)}
+header{margin:var(--space-2) 0 var(--space-4)}
+h1{font-size:var(--text-title);margin:0 0 var(--space-1)}
+.lead{color:var(--ink-soft);margin:0;font-size:var(--text-note)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:var(--space-4);margin-bottom:var(--card-gap)}
+h2{font-size:var(--text-card-title);margin:0 0 var(--space-3)}
+label{display:block;font-weight:700;margin:var(--space-3) 0 var(--space-1)}
+label:first-of-type{margin-top:0}
+input[type=text],input[type=url],textarea{width:100%;border:1px solid var(--line);border-radius:var(--radius-chip);background:var(--bg);color:var(--ink);font:inherit;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+textarea.preview{min-height:132px;background:var(--surface-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip{border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:var(--tap-min);font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--member-misaki-soft);border-color:var(--member-misaki);font-weight:700}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:var(--space-3)}
+button.primary,button.secondary{min-height:52px;border-radius:var(--radius-button);font:inherit;font-weight:700;cursor:pointer;padding:10px}
+button.primary{background:var(--member-misaki);border:1px solid var(--member-misaki);color:#fff}
+button.secondary{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.note{color:var(--ink-soft);font-size:var(--text-note);margin:var(--space-2) 0 0}
+.notice{display:none;background:var(--status-done-soft);color:var(--status-done);border-radius:var(--radius-chip);padding:8px 12px;margin-bottom:var(--card-gap);font-weight:700}
+.notice.on{display:block}
+.warn{color:var(--status-alert);font-weight:700}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.links a{display:flex;align-items:center;min-height:var(--tap-min);border:1px solid var(--line);border-radius:var(--radius-chip);padding:8px 12px;color:var(--ink);text-decoration:none;background:var(--surface-soft)}
+footer{color:var(--ink-soft);font-size:var(--text-note);margin:var(--space-4) 0}
+.clear{margin-top:var(--space-3);background:none;border:none;color:var(--ink-soft);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:var(--tap-min)}
+@media(max-width:360px){.actions,.links{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📱 AIランド スマホ入口</h1>
+<p class="lead">共有したリンクやメモを、宛先つきの文面にしてDiscordへ渡す入口だよ。このページからは送信しないよ。</p>
+</header>
+<div class="notice" id="notice" role="status"></div>
+
+<section class="card" aria-labelledby="h-input">
+<h2 id="h-input">1. 投げ込むもの</h2>
+<label for="title">タイトル（任意）</label>
+<input type="text" id="title" autocomplete="off" placeholder="例：この動画、旅の参考になりそう">
+<label for="body">本文・メモ</label>
+<textarea id="body" placeholder="やってほしいこと、気になったことなどを書いてね"></textarea>
+<label for="url">URL（任意）</label>
+<input type="url" id="url" inputmode="url" autocomplete="off" placeholder="https://…">
+<label for="extra">期限・補足（任意）</label>
+<input type="text" id="extra" autocomplete="off" placeholder="例：急ぎじゃないよ／今週中だと助かる">
+</section>
+
+<section class="card" aria-labelledby="h-to">
+<h2 id="h-to">2. 宛先と種類</h2>
+<label id="label-to">宛先</label>
+<div class="chips" id="to-chips" role="group" aria-labelledby="label-to"></div>
+<label id="label-kind">種類</label>
+<div class="chips" id="kind-chips" role="group" aria-labelledby="label-kind"></div>
+<p class="note">宛先はメンションとして文面に入るよ。全員は5人分のメンションになるよ（@everyoneは使わない）。</p>
+</section>
+
+<section class="card" aria-labelledby="h-preview">
+<h2 id="h-preview">3. 文面を渡す</h2>
+<label for="preview">プレビュー（#コマンドセンターに貼る想定）</label>
+<textarea class="preview" id="preview" readonly></textarea>
+<p class="note"><span id="count"></span> <span id="count-warn" class="warn"></span></p>
+<div class="actions">
+<button type="button" class="primary" id="copy">コピーする</button>
+<button type="button" class="secondary" id="share">共有シートで渡す</button>
+</div>
+<p class="note" id="share-note"></p>
+<button type="button" class="clear" id="clear">下書きを空にする</button>
+</section>
+
+<section class="card" aria-labelledby="h-links">
+<h2 id="h-links">Discordを開く</h2>
+<div class="links" id="links"></div>
+<p class="note">コピーした文面は、#コマンドセンターに貼って送ってね。</p>
+</section>
+
+<footer>下書きはこの端末の中だけに保存するよ（外部へ送らない）。共有シートにこの入口が載るかは、HTTPSで置いてインストールした後の確認事項だよ。</footer>
+</div>
+<script>
+"use strict";
+const MEMBERS=[
+{key:"all",label:"全員",mention:"<@1577894171795259493> <@1577901106518958210> <@1577892628194787358> <@1578022646375776317> <@1578025659945451592>"},
+{key:"tsumugi",label:"🧵 つむぎ",mention:"<@1577894171795259493>"},
+{key:"yuzuki",label:"🌙 結月",mention:"<@1577901106518958210>"},
+{key:"misaki",label:"🩷 みさき",mention:"<@1577892628194787358>"},
+{key:"yuki",label:"❄️ ゆき",mention:"<@1578022646375776317>"},
+{key:"yue",label:"🌕 ユエ",mention:"<@1578025659945451592>"}
+];
+const KINDS=[
+{key:"request",label:""},
+{key:"memo",label:""},
+{key:"link",label:""}
+];
+const CHANNELS=[
+{label:"#コマンドセンター",id:"1583530217404764241"},
+{label:"#メインチャット",id:"1577890249848389725"},
+{label:"#承認待ち",id:"1583530222991704201"},
+{label:"#会議室",id:"1583530231350956238"},
+{label:"#朝レポート",id:"1583530237616980048"}
+];
+const GUILD_ID="1577890249122517021";
+const DRAFT_KEY="ai-land-mobile-entry-draft-v1";
+const state={to:"all",kind:"request"};
+const $=id=>document.getElementById(id);
+const fields=["title","body","url","extra"];
+
+function buildText(){
+const member=MEMBERS.find(m=>m.key===state.to)||MEMBERS[0];
+const kind=KINDS.find(k=>k.key===state.kind)||KINDS[0];
+const title=$("title").value.trim(),body=$("body").value.trim(),url=$("url").value.trim(),extra=$("extra").value.trim();
+const lines=[kind.label+" "+member.mention];
+if(title)lines.push(title);
+if(body)lines.push(body);
+if(url)lines.push(url);
+if(extra)lines.push("補足："+extra);
+if(!title&&!body&&!url)lines.push("（ここに内容を書いてね）");
+return lines.join("\n");
+}
+function renderChips(){
+for(const [boxId,items,prop] of [["to-chips",MEMBERS,"to"],["kind-chips",KINDS,"kind"]]){
+const box=$(boxId);box.innerHTML="";
+for(const item of items){
+const b=document.createElement("button");
+b.type="button";b.className="chip";b.textContent=item.label;
+b.setAttribute("aria-pressed",String(state[prop]===item.key));
+b.addEventListener("click",()=>{state[prop]=item.key;renderChips();update();});
+box.appendChild(b);
+}
+}
+}
+function saveDraft(){
+try{
+const draft={to:state.to,kind:state.kind};
+for(const f of fields)draft[f]=$(f).value;
+localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));
+}catch(e){/* 保存できない環境では下書きなしで続ける */}
+}
+function update(){
+const text=buildText();
+$("preview").value=text;
+$("count").textContent=text.length+"文字";
+$("count-warn").textContent=text.length>2000?"Discordの1通（2000文字）を超えているよ。短くしてね。":"";
+saveDraft();
+}
+function showNotice(msg){const n=$("notice");n.textContent=msg;n.classList.add("on");}
+function extractUrl(text){
+const m=String(text||"").match(/https?:\/\/[^\s<>"']+/);
+return m?m[0]:"";
+}
+function initFromShareOrDraft(){
+const q=new URLSearchParams(location.search);
+const sharedTitle=q.get("title")||"",sharedText=q.get("text")||"",sharedUrl=q.get("url")||"";
+if(sharedTitle||sharedText||sharedUrl){
+$("title").value=sharedTitle;
+const foundUrl=sharedUrl||extractUrl(sharedText);
+$("url").value=foundUrl;
+$("body").value=foundUrl&&sharedText.includes(foundUrl)?sharedText.replace(foundUrl,"").trim():sharedText;
+showNotice("共有から受け取ったよ。宛先を選んでコピーしてね。");
+return;
+}
+try{
+const draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");
+if(draft){
+for(const f of fields)if(typeof draft[f]==="string")$(f).value=draft[f];
+if(MEMBERS.some(m=>m.key===draft.to))state.to=draft.to;
+if(KINDS.some(k=>k.key===draft.kind))state.kind=draft.kind;
+}
+}catch(e){/* 壊れた下書きは無視する */}
+}
+function initLinks(){
+const box=$("links");
+for(const ch of CHANNELS){
+const a=document.createElement("a");
+a.href="https://discord.com/channels/"+GUILD_ID+"/"+ch.id;
+a.textContent=ch.label;a.target="_blank";a.rel="noopener";
+box.appendChild(a);
+}
+}
+async function copyText(){
+const text=buildText();
+try{
+await navigator.clipboard.writeText(text);
+showNotice("コピーしたよ。#コマンドセンターに貼って送ってね。");
+}catch(e){
+$("preview").focus();$("preview").select();
+let ok=false;
+try{ok=document.execCommand("copy");}catch(_){ok=false;}
+showNotice(ok?"コピーしたよ。#コマンドセンターに貼って送ってね。":"コピーできなかったよ。プレビューを選んで手でコピーしてね。");
+}
+}
+async function shareText(){
+try{
+await navigator.share({text:buildText()});
+}catch(e){
+if(e&&e.name!=="AbortError")showNotice("共有できなかったよ。コピーの方を使ってね。");
+}
+}
+for(const f of fields)$(f).addEventListener("input",update);
+$("copy").addEventListener("click",copyText);
+$("share").addEventListener("click",shareText);
+$("clear").addEventListener("click",()=>{
+for(const f of fields)$(f).value="";
+try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+update();showNotice("下書きを空にしたよ。");
+});
+if(!navigator.share){
+$("share").disabled=true;
+$("share-note").textContent="このブラウザでは共有シートが使えないみたい。コピーの方を使ってね。";
+}
+initFromShareOrDraft();
+renderChips();
+initLinks();
+update();
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

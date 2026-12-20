@@ -1,0 +1,98 @@
+/* AIランド 見た目の型 v1 トークン（🌕ユエ、2026-12-20）
+   3ステータス盤・8共有キャンバス共通。実装側はこの変数名で組むと、
+   後からの差し替えは値の変更だけで済む。 */
+
+:root {
+  /* 地と文字（ライト） */
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --surface-soft: #efe9dc;
+  --ink: #23202b;
+  --ink-soft: #5c5768;
+  --line: #e2dccb;
+  --accent: #c9932b;        /* 月の金：飾り・帯用 */
+  --accent-ink: #8a5e12;    /* 金の文字用（小さい文字はこちら） */
+  --shadow-card: 0 2px 8px rgba(35, 32, 43, 0.08);
+
+  /* 各自の色タグ（提案。本人確認で調整可） */
+  --member-tsumugi: #2e7d6b;
+  --member-tsumugi-soft: #e0efe9;
+  --member-yuzuki: #3b4a8c;
+  --member-yuzuki-soft: #e3e7f5;
+  --member-misaki: #d9577e;
+  --member-misaki-soft: #fbe7ee;
+  --member-yuki: #4a90c2;
+  --member-yuki-soft: #e4f0f9;
+  --member-yue: #c9932b;
+  --member-yue-soft: #f7ecd2;
+  --member-kaede: #5b8c4a;
+  --member-kaede-soft: #e9f2e2;
+
+  /* 状態（色だけに頼らず、アイコン＋言葉＋時刻とセットで使う） */
+  --status-active: #256857;    /* ● 対応中（薄地の上の文字用に濃くした色） */
+  --status-active-soft: #e0efe9;
+  --status-approval: #8a5e12;  /* ✋ 承認待ち（楓）文字用 */
+  --status-approval-soft: #f7ecd2;
+  --status-waiting: #5c5768;   /* ⏳ 待ち */
+  --status-waiting-soft: #eceaf0;
+  --status-done: #3f6b31;      /* ✅ 完了（薄地の上の文字用に濃くした色） */
+  --status-done-soft: #e9f2e2;
+  --status-alert: #b23a3a;     /* ⚠️ 止まってるかも */
+  --status-alert-soft: #f9e6e6;
+
+  /* 文字 */
+  --font-main: "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", sans-serif;
+  --text-title: 20px;
+  --text-card-title: 16px;
+  --text-body: 14px;
+  --text-note: 12px;           /* これより小さい文字は作らない */
+  --leading-body: 1.6;
+  --leading-card: 1.5;
+
+  /* 余白（4px刻み）・角丸・タップ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-card: 16px;
+  --radius-chip: 10px;
+  --radius-button: 12px;
+  --tap-min: 44px;
+  --tap-approval: 52px;
+  --screen-pad: 16px;          /* スマホ基準幅390pxの画面端 */
+  --card-gap: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141824;
+    --surface: #1e2436;
+    --surface-soft: #262e45;
+    --ink: #f2efe6;
+    --ink-soft: #b9b4c8;
+    --line: #333c58;
+    --accent: #e3b34e;
+    --accent-ink: #efc978;
+    --shadow-card: none;       /* ダークは影なし＋罫線で分ける */
+
+    --member-tsumugi-soft: #1d3530;
+    --member-yuzuki-soft: #232b4d;
+    --member-misaki-soft: #3d2430;
+    --member-yuki-soft: #1e3247;
+    --member-yue-soft: #3a2f18;
+    --member-kaede-soft: #27391f;
+
+    --status-active: #7fc9b4;
+    --status-active-soft: #1d3530;
+    --status-approval: #efc978;
+    --status-approval-soft: #3a2f18;
+    --status-waiting: #b9b4c8;
+    --status-waiting-soft: #2a2f42;
+    --status-done: #a5cf92;
+    --status-done-soft: #27391f;
+    --status-alert: #e89a9a;
+    --status-alert-soft: #3d2428;
+  }
+}
